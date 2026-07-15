@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <h1 class="page-title-main"><i class="fa-solid fa-chart-line"></i> Prosperity <span class="accent-orange">Analytics Panel</span></h1>
+    <p class="page-subtitle-main">Interactive socioeconomic data dashboards and exploratory analysis of global development ratings.</p>
+
+    <!-- Tab Buttons -->
+    <div class="dashboard-tabs">
+        <button class="tab-trigger active" onclick="switchTab('interactive')">
+            <i class="fa-solid fa-square-poll-vertical"></i> Interactive Analytics (Plotly)
+        </button>
+        <button class="tab-trigger" onclick="switchTab('static-eda')">
+            <i class="fa-solid fa-image"></i> Static EDA Reports (Seaborn)
+        </button>
+    </div>
+
+    <!-- Interactive Tab -->
+    <div id="tab-interactive" class="tab-panel active">
+        <div class="analytics-grid">
+            <!-- Bubble Chart -->
+            <div class="glassy-card full-width-card">
+                <h3 class="chart-panel-title"><i class="fa-solid fa-circle-nodes"></i> Global Human Welfare Distribution</h3>
+                <p class="chart-panel-desc">Interactive bubble graph mapping Gross National Income (GNI per Capita) on the logarithmic X-axis, Life Expectancy on the Y-axis, and Prosperity Score as the color scale. Bubble sizes indicate Expected Years of Schooling.</p>
+                <div class="plotly-canvas-wrapper">
+                    <div id="plotly-bubble-chart" class="plotly-canvas"></div>
+                </div>
+            </div>
+
+            <!-- Schooling Gap -->
+            <div class="glassy-card">
+                <h3 class="chart-panel-title"><i class="fa-solid fa-book-open-reader"></i> Educational Access vs density</h3>
+                <p class="chart-panel-desc">Scatter chart showing Expected Years of Schooling for entering students versus Mean Years of Schooling received by adults aged 25+.</p>
+                <div class="plotly-canvas-wrapper">
+                    <div id="plotly-education-chart" class="plotly-canvas"></div>
+                </div>
+            </div>
+
+            <!-- Prosperity Share -->
+            <div class="glassy-card">
+                <h3 class="chart-panel-title"><i class="fa-solid fa-chart-pie"></i> Share of Prosperity Tiers</h3>
+                <p class="chart-panel-desc">Pie chart detailing the proportional share of global country records classified across Very High, High, Medium, and Low tiers.</p>
+                <div class="plotly-canvas-wrapper">
+                    <div id="plotly-pie-chart" class="plotly-canvas"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Static Seaborn Tab -->
+    <div id="tab-static-eda" class="tab-panel hidden">
+        <div class="analytics-grid">
+            <!-- Heatmap -->
+            <div class="glassy-card">
+                <h3 class="chart-panel-title"><i class="fa-solid fa-table-cells"></i> Feature Correlation Matrix</h3>
+                <p class="chart-panel-desc">Heatmap showing Pearson correlation coefficients between development metrics. Generated using warm yellow-orange-red color gradients.</p>
+                <div class="plot-container">
+                    <img src="{{ url_for('static', filename='plots/heatmap.png') }}" alt="Correlation Heatmap" class="plot-img-render">
+                </div>
+            </div>
+
+            <!-- Distribution -->
+            <div class="glassy-card">
+                <h3 class="chart-panel-title"><i class="fa-solid fa-chart-area"></i> Prosperity Index Distribution</h3>
+                <p class="chart-panel-desc">KDE histogram detailing the count frequency of the Prosperity Score target, displaying density towards higher developmental tiers.</p>
+                <div class="plot-container">
+                    <img src="{{ url_for('static', filename='plots/dist_plot.png') }}" alt="Prosperity Score Distribution" class="plot-img-render">
+                </div>
+            </div>
+
+            <!-- Strip -->
+            <div class="glassy-card">
+                <h3 class="chart-panel-title"><i class="fa-solid fa-grip-lines-vertical"></i> Development Tier Strip Plot</h3>
+                <p class="chart-panel-desc">Strip plot aligning individual country scores against developed and developing statuses, generated with the Seaborn 'rocket' palette.</p>
+                <div class="plot-container">
+                    <img src="{{ url_for('static', filename='plots/strip_plot.png') }}" alt="Prosperity Strip Plot" class="plot-img-render">
+                </div>
+            </div>
+
+            <!-- Scatter -->
+            <div class="glassy-card">
+                <h3 class="chart-panel-title"><i class="fa-solid fa-chart-line"></i> Life Expectancy vs. Prosperity Index</h3>
+                <p class="chart-panel-desc">Scatter plot showcasing the positive logarithmic curve fit between lifespan averages and overall human development.</p>
+                <div class="plot-container">
+                    <img src="{{ url_for('static', filename='plots/scatter_plot.png') }}" alt="Scatter Plot" class="plot-img-render">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

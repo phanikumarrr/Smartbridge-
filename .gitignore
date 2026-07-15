@@ -1,0 +1,22 @@
+# Python virtual environment
+venv/
+.venv/
+ENV/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# Large raw data
+# data/raw_life_expectancy.csv

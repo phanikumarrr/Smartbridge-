@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="simulator-wrapper">
+    <h1 class="page-title-main"><i class="fa-solid fa-compass-drafting"></i> Prosperity <span class="accent-orange">Simulation Tool</span></h1>
+    <p class="page-subtitle-main">Enter demographic, educational, and wealth indicators to simulate the overall Human Prosperity rating.</p>
+
+    <div class="simulator-grid">
+        <!-- Input Form Panel -->
+        <div class="glassy-card form-panel">
+            <h2 class="panel-header"><i class="fa-solid fa-sliders"></i> Simulation Indicators</h2>
+            
+            <form id="prosperity-predict-form" class="sim-form">
+                <!-- Country Presets -->
+                <div class="form-row">
+                    <label for="country-preset" class="field-label">
+                        <i class="fa-solid fa-map-location-dot"></i> Country Preset Loader
+                    </label>
+                    <select id="country-preset" class="custom-select">
+                        <option value="custom">-- Use Custom Input Values --</option>
+                        <!-- Filled by JS -->
+                    </select>
+                    <small class="field-info">Loads latest available country profile data, allowing you to run custom modifications.</small>
+                </div>
+
+                <hr class="form-divider-line">
+
+                <!-- Life Expectancy -->
+                <div class="form-row">
+                    <div class="slider-info-row">
+                        <label for="life-expectancy" class="field-label">
+                            <i class="fa-solid fa-heart-pulse icon-accent-orange"></i> Average Lifespan
+                        </label>
+                        <span class="value-box"><span id="life-exp-val">72.0</span> yrs</span>
+                    </div>
+                    <input type="range" id="life-expectancy" name="life-expectancy" class="range-slider" min="40" max="90" step="0.1" value="72">
+                    <div class="range-bounds">
+                        <span>40 years</span>
+                        <span>90 years</span>
+                    </div>
+                </div>
+
+                <!-- Expected Schooling -->
+                <div class="form-row">
+                    <div class="slider-info-row">
+                        <label for="expected-schooling" class="field-label">
+                            <i class="fa-solid fa-graduation-cap icon-accent-gold"></i> Expected Education Length
+                        </label>
+                        <span class="value-box"><span id="expected-sch-val">12.0</span> yrs</span>
+                    </div>
+                    <input type="range" id="expected-schooling" name="expected-schooling" class="range-slider" min="0" max="22" step="0.1" value="12">
+                    <div class="range-bounds">
+                        <span>0 years</span>
+                        <span>22 years</span>
+                    </div>
+                </div>
+
+                <!-- Mean Schooling -->
+                <div class="form-row">
+                    <div class="slider-info-row">
+                        <label for="mean-schooling" class="field-label">
+                            <i class="fa-solid fa-user-graduate icon-accent-red"></i> Mean Education Received
+                        </label>
+                        <span class="value-box"><span id="mean-sch-val">8.5</span> yrs</span>
+                    </div>
+                    <input type="range" id="mean-schooling" name="mean-schooling" class="range-slider" min="0" max="16" step="0.1" value="8.5">
+                    <div class="range-bounds">
+                        <span>0 years</span>
+                        <span>16 years</span>
+                    </div>
+                </div>
+
+                <!-- GNI per Capita -->
+                <div class="form-row">
+                    <label for="gni-per-capita" class="field-label">
+                        <i class="fa-solid fa-coins icon-accent-orange"></i> Gross National Income per Capita (PPP $)
+                    </label>
+                    <div class="number-input-container">
+                        <span class="currency-symbol">$</span>
+                        <input type="number" id="gni-per-capita" name="gni-per-capita" class="number-input" min="400" max="120000" step="100" value="15000">
+                    </div>
+                    <div class="range-bounds">
+                        <span>Minimum: $400</span>
+                        <span>Maximum: $120,000</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-custom btn-accent btn-block btn-glow">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Prosperity Index
+                </button>
+            </form>
+        </div>
+
+        <!-- Output Results Panel -->
+        <div class="glassy-card results-panel">
+            <h2 class="panel-header"><i class="fa-solid fa-calculator"></i> Simulation Projections</h2>
+            
+            <div id="result-placeholder" class="placeholder-box">
+                <div class="pulse-glow-ring">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <h3>Awaiting Simulator Inputs</h3>
+                <p>Configure developmental metrics on the left form and run the prediction algorithm to calculate the projected prosperity score, developmental classification, and lag index ratios.</p>
+            </div>
+
+            <div id="result-content" class="output-content-box hidden">
+                <!-- Header Score & Tier -->
+                <div class="projection-score-box">
+                    <span class="score-caption">Projected Prosperity Index</span>
+                    <div class="score-display" id="predicted-score">0.000</div>
+                    <div class="tier-status-badge" id="predicted-tier">Very High</div>
+                </div>
+
+                <!-- Gauge -->
+                <div class="gauge-display-container">
+                    <div id="plotly-gauge-chart" class="gauge-plotly"></div>
+                </div>
+
+                <!-- Diagnostics -->
+                <div class="diagnostics-panel">
+                    <h3 class="panel-sub-header"><i class="fa-solid fa-chart-bar"></i> Bottleneck Diagnostic</h3>
+                    <div class="diagnostics-description" id="diagnostics-text">
+                        Processing diagnostic calculations...
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recs-panel">
+                    <h3 class="panel-sub-header"><i class="fa-solid fa-lightbulb"></i> Policy Interventions</h3>
+                    <div class="recs-ul" id="recommendations-list">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

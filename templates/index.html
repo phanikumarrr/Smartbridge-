@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home-wrapper">
+    <!-- Hero / Intro -->
+    <section class="hero-block">
+        <h1 class="hero-main-title">Modeling Human Development with <span class="accent-gradient">Predictive AI</span></h1>
+        <p class="hero-sub-description">
+            The Prosperity Index evaluates societal progress across life expectancy, education levels, and material standard of living. Run predictive simulation algorithms to identify gaps and prioritize developmental initiatives.
+        </p>
+        <div class="hero-buttons">
+            <a href="/predict" class="btn-custom btn-accent btn-glow">
+                <i class="fa-solid fa-play"></i> Launch Predictor
+            </a>
+            <a href="/dashboard" class="btn-custom btn-outline">
+                <i class="fa-solid fa-chart-bar"></i> View Analytics
+            </a>
+        </div>
+    </section>
+
+    <!-- Core Dimensions -->
+    <section class="dimensions-block">
+        <h2 class="section-main-title">Three Dimensions of Human Welfare</h2>
+        <p class="section-sub-title">The composite human development index synthesizes critical development inputs into a standardized metric.</p>
+        
+        <div class="dimensions-grid">
+            <!-- Health Card -->
+            <div class="prosperity-card card-border-orange">
+                <div class="prosperity-icon-box icon-orange">
+                    <i class="fa-solid fa-kit-medical"></i>
+                </div>
+                <h3 class="prosperity-title">1. Vitality & Lifespan</h3>
+                <p class="prosperity-desc">
+                    Evaluates the health dimension using <strong>Life expectancy at birth</strong>. Represents the capacity of the healthcare system to support longevity and lower infant/adult mortality rates.
+                </p>
+                <div class="prosperity-footer">
+                    <span>Feature: Life Expectancy (Years)</span>
+                </div>
+            </div>
+
+            <!-- Education Card -->
+            <div class="prosperity-card card-border-gold">
+                <div class="prosperity-icon-box icon-gold">
+                    <i class="fa-solid fa-school-flag"></i>
+                </div>
+                <h3 class="prosperity-title">2. Knowledge Access</h3>
+                <p class="prosperity-desc">
+                    Assessed using <strong>Expected years of schooling</strong> (for primary/secondary-age children) and <strong>Mean years of schooling</strong> (for adults aged 25 and older) to capture educational density.
+                </p>
+                <div class="prosperity-footer">
+                    <span>Features: EYS & MYS (Years)</span>
+                </div>
+            </div>
+
+            <!-- Material Card -->
+            <div class="prosperity-card card-border-red">
+                <div class="prosperity-icon-box icon-red">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <h3 class="prosperity-title">3. Material Standards</h3>
+                <p class="prosperity-desc">
+                    Evaluates the economic standards of living using <strong>Gross National Income (GNI) per capita</strong> adjusted for inflation and local purchasing power parity (PPP $).
+                </p>
+                <div class="prosperity-footer">
+                    <span>Feature: GNI per Capita (PPP $)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Pipeline Info -->
+    <section class="technical-info-block">
+        <div class="technical-grid">
+            <div class="technical-text">
+                <h2 class="section-main-title left-text">Interactive Machine Learning Engine</h2>
+                <p class="technical-paragraph">
+                    This simulation app leverages a trained <strong>Linear Regression</strong> model to project human development tiers in real-time. By fitting linear weights to demographic and economic indicators, the model yields rapid projections for policy mapping.
+                </p>
+                <p class="technical-paragraph">
+                    Key features available in the model dashboard:
+                </p>
+                <ul class="technical-list">
+                    <li><i class="fa-solid fa-caret-right text-orange"></i> <strong>Simulation Engine</strong>: Input customized parameters to predict target index score tiers.</li>
+                    <li><i class="fa-solid fa-caret-right text-orange"></i> <strong>Socioeconomic Diagnostics</strong>: Dynamically calculate internal index ratios to isolate primary bottlenecks.</li>
+                    <li><i class="fa-solid fa-caret-right text-orange"></i> <strong>Actionable Policy Cards</strong>: Receive recommendations based on whether health, schooling, or economy requires priority funding.</li>
+                </ul>
+            </div>
+            <div class="technical-visual">
+                <div class="glassy-card flow-card">
+                    <div class="flow-header">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Regression Flow Diagram</span>
+                    </div>
+                    <div class="flow-body">
+                        <div class="flow-inputs">
+                            <div class="flow-node node-orange">Life Expectancy</div>
+                            <div class="flow-node node-orange">Expected Schooling</div>
+                            <div class="flow-node node-orange">Mean Schooling</div>
+                            <div class="flow-node node-orange">GNI per Capita</div>
+                        </div>
+                        <div class="flow-arrow">
+                            <i class="fa-solid fa-circle-chevron-down"></i>
+                        </div>
+                        <div class="flow-node node-gold">Linear Regression Model</div>
+                        <div class="flow-arrow">
+                            <i class="fa-solid fa-circle-chevron-down"></i>
+                        </div>
+                        <div class="flow-node node-red">Prosperity Index Projection</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
